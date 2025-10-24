@@ -37,6 +37,11 @@ namespace MathLibrary
         /// </summary>
         public static double Divide(double a, double b)
         {
+            if (double.IsInfinity(a) || double.IsInfinity(b) || double.IsNaN(a) || double.IsNaN(b))
+            {
+                throw new ArgumentException("Аргументы не могут быть бесконечностью или NaN");
+            }
+
             if (b == 0)
             {
                 throw new DivideByZeroException("Делитель не может быть равен нулю.");
@@ -69,6 +74,10 @@ namespace MathLibrary
         /// </summary>
         public static double Power(double number, double power)
         {
+            if (number < 0 && Math.Abs(power % 1) > 1e-10)
+            {
+                throw new ArgumentException("Отрицательное число нельзя возвести в дробную степень");
+            }
             return Math.Pow(number, power);
         }
 
@@ -78,7 +87,10 @@ namespace MathLibrary
         public static long Factorial(int n)
         {
             if (n < 0)
-                throw new ArgumentException("Факториал определен только для неотрицательных чисел.");
+                throw new ArgumentException($"Факториал определен только для неотрицательных чисел. Получено: {n}");
+
+            if (n > 20)
+                throw new ArgumentException($"Факториал для чисел больше 20 может вызвать переполнение. Получено: {n}");
 
             if (n == 0 || n == 1)
                 return 1;
@@ -99,22 +111,38 @@ namespace MathLibrary
             x1 = null;
             x2 = null;
 
+            // Проверка на бесконечность и NaN
+            if (double.IsInfinity(a) || double.IsInfinity(b) || double.IsInfinity(c) ||
+                double.IsNaN(a) || double.IsNaN(b) || double.IsNaN(c))
+            {
+                throw new ArgumentException("Коэффициенты не могут быть бесконечностью или NaN");
+            }
+
             if (a == 0)
             {
-                // Это линейное уравнение, а не квадратное
-                if (b != 0)
+                if (b == 0)
                 {
-                    x1 = -c / b;
-                    return true;
+                    if (c == 0)
+                        throw new ArgumentException("Уравнение 0 = 0 имеет бесконечное количество решений");
+                    else
+                        throw new ArgumentException("Уравнение не имеет решений");
                 }
-                return false;
+                x1 = -c / b;
+                x2 = x1;
+                return true;
             }
 
             double discriminant = b * b - 4 * a * c;
 
+            // Проверка на очень маленький дискриминант (числовая стабильность)
+            if (Math.Abs(discriminant) < 1e-10)
+            {
+                discriminant = 0;
+            }
+
             if (discriminant < 0)
             {
-                return false; // Действительных корней нет
+                return false;
             }
             else if (discriminant == 0)
             {
