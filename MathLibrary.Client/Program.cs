@@ -1,5 +1,4 @@
-﻿// Подключаем пространство имен из нашей DLL
-using MathLibrary;
+﻿using MathLibrary;
 
 Console.WriteLine("== Демонстрация работы MathLibrary.dll ==\n");
 
@@ -51,6 +50,13 @@ catch (ArgumentException ex)
 {
     Console.WriteLine($"Ошибка при вычислении факториала: {ex.Message}");
 }
+
+// Тестирование новых методов
+Console.WriteLine("\n--- Новые математические функции ---");
+Console.WriteLine($"Площадь круга (радиус=5): {Calculator.CircleArea(5):F2}");
+Console.WriteLine($"20°C в Фаренгейтах: {Calculator.CelsiusToFahrenheit(20):F1}°F");
+Console.WriteLine($"68°F в Цельсиях: {Calculator.FahrenheitToCelsius(68):F1}°C");
+Console.WriteLine($"Гипотенуза (катеты 3 и 4): {Calculator.Hypotenuse(3, 4)}");
 
 // Тестирование SolveQuadratic
 Console.WriteLine("\n--- Решение квадратных уравнений ---");

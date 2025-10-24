@@ -157,5 +157,40 @@ namespace MathLibrary
                 return true;
             }
         }
+        /// <summary>
+        /// Вычисляет площадь круга по радиусу
+        /// </summary>
+        public static double CircleArea(double radius)
+        {
+            if (radius < 0)
+                throw new ArgumentException("Радиус не может быть отрицательным");
+            return Math.PI * radius * radius;
+        }
+
+        /// <summary>
+        /// Конвертирует температуру из Цельсия в Фаренгейт
+        /// </summary>
+        public static double CelsiusToFahrenheit(double celsius)
+        {
+            return (celsius * 9 / 5) + 32;
+        }
+
+        /// <summary>
+        /// Конвертирует температуру из Фаренгейта в Цельсий
+        /// </summary>
+        public static double FahrenheitToCelsius(double fahrenheit)
+        {
+            return (fahrenheit - 32) * 5 / 9;
+        }
+
+        /// <summary>
+        /// Вычисляет гипотенузу прямоугольного треугольника
+        /// </summary>
+        public static double Hypotenuse(double a, double b)
+        {
+            if (a < 0 || b < 0)
+                throw new ArgumentException("Длины сторон не могут быть отрицательными");
+            return Math.Sqrt(a * a + b * b);
+        }
     }
 }
